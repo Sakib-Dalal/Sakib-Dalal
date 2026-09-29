@@ -42,15 +42,6 @@ I'm an **AI & ML engineer and software developer**. My projects include document
 | **Previously** | Enterprise Software Analyst (AI/ML) Intern at **IntiGrow** |
 | **Products** | **2 SaaS products · 100+ daily users**, serving people across continents |
 
-### Milestones
-
-- [x] Completed a B.Tech in AI & ML.
-- [x] Shipped Free Document Translator and Orcha Chat.
-- [x] Built Mind-Nav as a final-year assistive-technology project.
-- [x] Shared tools, datasets, and hardware projects on GitHub.
-- [x] Participated in hardware and software competitions, including at the international level.
-- [ ] **In progress:** complete my MSc in AI at Heriot-Watt University.
-
 <a id="quest-log"></a>
 
 ## Quest log
