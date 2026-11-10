@@ -42,50 +42,6 @@ I'm an **AI & ML engineer and software developer**. My projects include document
 | **Previously** | Enterprise Software Analyst (AI/ML) Intern at **IntiGrow** |
 | **Products** | **2 SaaS products · 100+ daily users**, serving people across continents |
 
-<a id="quest-log"></a>
-
-## Quest log
-
-### 01 · Free Document Translator
-
-Translate PDF, Word, PowerPoint, and other documents into **60+ languages**, including major Indian languages. Original Layout mode preserves formatting; Smart mode rebuilds a readable document.
-
-I built it around preserving document structure and processing pages in parallel on AWS.
-
-`Document AI` `Amazon Bedrock` `AWS Lambda`
-
-**[Try the translator](https://www.freedocumenttranslator.com)**
-
-### 02 · Orcha Chat
-
-An AI workspace for chat, connected document workflows, and document creation. Personal identifiers are tokenised on the device before model processing, with encrypted conversations and temporary Ghost sessions.
-
-It runs on the web and has desktop apps for macOS and Windows.
-
-`AI applications` `On-device privacy` `Tauri`
-
-**[Try Orcha Chat](https://www.orchachat.com)** · [Desktop releases](https://github.com/Sakib-Dalal/OrchaChat)
-
-### 03 · Mind-Nav
-
-My final-year brain–computer interface project explores communication for people with severe motor impairments. EEG acquisition, signal processing, trained models, and a scanning virtual keyboard turn detected intent into on-screen actions.
-
-The repository includes recording tools, training notebooks, a real-time tester, and microcontroller integration. I wanted to make the prototype affordable enough for others to reproduce.
-
-`Python` `PyTorch` `scikit-learn` `EEG` `Arduino` `Pico W`
-
-**[View Mind-Nav](https://github.com/Sakib-Dalal/Mind-Nav)**
-
-<details>
-<summary><strong>More projects</strong></summary>
-
-- **[CloudLab](https://github.com/Sakib-Dalal/CloudLab)** — A Go CLI for a self-hosted development environment: Jupyter, VS Code Server, a web terminal, and Cloudflare Tunnels. [Read the docs ↗](https://cloudlab-alpha.vercel.app/)
-- **[IndianLegal-QA](https://github.com/Sakib-Dalal/IndianLegal-QA)** — **120,640 question–answer pairs** from Indian legal and government documents, with English, Hindi, and Marathi content for retrieval and Q&A experiments.
-- **[Pixie Developer Board](https://github.com/Sakib-Dalal/Pixie_Developer_Board)** — A Raspberry Pi Pico W board with Python programs and PCB design files for experimenting with sensors, wireless communication, and physical interfaces.
-- **[RIHNO](https://github.com/Team-X-Organization/RIHNO)** — An IntiGrow internship team project exploring AI-based intrusion detection.
-
-</details>
-
 [Browse all repositories →](https://github.com/Sakib-Dalal?tab=repositories)
 
 <a id="skill-inventory"></a>
