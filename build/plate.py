@@ -22,30 +22,73 @@ OUT = os.path.join(HERE, "..", "assets")
 
 _faces = {}
 
+# Google's own static instances, one per optical size and weight we actually use.
+# The variable file's hairlines collapse at heavy weights (a 0.2 % crossbar at 900),
+# and instancing it here reproduced the same degenerate geometry.
+STATIC = {
+    (700, 48): "BodoniModa-d700-o48.ttf",
+    (800, 24): "BodoniModa-d800-o24.ttf",
+    (900, 96): "BodoniModa-d900-o96.ttf",
+}
+
 
 def face(filename, wght=None, opsz=None):
+    """A HarfBuzz font with variations applied. Outlines and advances both come from
+    HarfBuzz, so they cannot disagree: fontTools instancing corrupted this variable font's
+    glyphs (letters cut flat at the baseline), which is why the drawing path is hb's own."""
     key = (filename, wght, opsz)
     if key in _faces:
         return _faces[key]
-    font = TTFont(os.path.join(FONTS, filename))
-    axes = {a.axisTag: a.defaultValue for a in font["fvar"].axes}
-    if wght is not None:
-        axes["wght"] = wght
-    if opsz is not None and "opsz" in axes:
-        axes["opsz"] = opsz
-    inst = instantiateVariableFont(font, axes, inplace=False, updateFontNames=False)
-    buf = io.BytesIO()
-    inst.save(buf)
-    data = buf.getvalue()
+    static = STATIC.get((wght, opsz))
+    if static:
+        filename, wght, opsz = static, None, None
+    data = open(os.path.join(FONTS, filename), "rb").read()
+    font = TTFont(io.BytesIO(data))
+    upem = font["head"].unitsPerEm
     hbfont = hb.Font(hb.Face(data))
-    upem = inst["head"].unitsPerEm
     hbfont.scale = (upem, upem)
-    _faces[key] = (inst, hbfont, upem)
+    axes = {}
+    if wght is not None:
+        axes["wght"] = float(wght)
+    if opsz is not None:
+        axes["opsz"] = float(opsz)
+    if axes:
+        hbfont.set_variations(axes)
+    _faces[key] = (hbfont, upem)
     return _faces[key]
 
 
+def outline(gid, hbfont):
+    """Glyph outline as SVG path commands, straight out of HarfBuzz."""
+    funcs = hb.DrawFuncs()
+    out = []
+
+    def move_to(x, y, *_):
+        out.append(f"M{x:.1f} {y:.1f}")
+
+    def line_to(x, y, *_):
+        out.append(f"L{x:.1f} {y:.1f}")
+
+    def quad_to(cx, cy, x, y, *_):
+        out.append(f"Q{cx:.1f} {cy:.1f} {x:.1f} {y:.1f}")
+
+    def cubic_to(c1x, c1y, c2x, c2y, x, y, *_):
+        out.append(f"C{c1x:.1f} {c1y:.1f} {c2x:.1f} {c2y:.1f} {x:.1f} {y:.1f}")
+
+    def close(*_):
+        out.append("Z")
+
+    funcs.set_move_to_func(move_to)
+    funcs.set_line_to_func(line_to)
+    funcs.set_quadratic_to_func(quad_to)
+    funcs.set_cubic_to_func(cubic_to)
+    funcs.set_close_path_func(close)
+    hbfont.draw_glyph(gid, funcs, None)
+    return "".join(out)
+
+
 def _shape(text, fnt):
-    inst, hbfont, upem = fnt
+    hbfont, upem = fnt
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
@@ -62,21 +105,16 @@ def measure(text, fnt, size, tracking=0.0):
 
 
 def text_path(text, fnt, size, x, y, tracking=0.0, anchor="start", fill="#000"):
-    inst, hbfont, upem = fnt
+    hbfont, upem = fnt
     glyphs, _ = _shape(text, fnt)
     s = size / upem
     if anchor != "start":
         w = measure(text, fnt, size, tracking)
         x -= w if anchor == "end" else w / 2
-    gs = inst.getGlyphSet()
-    order = inst.getGlyphOrder()
     parts = []
     pen_x = 0.0
     for info, pos in glyphs:
-        name = order[info.codepoint]
-        pen = SVGPathPen(gs)
-        gs[name].draw(pen)
-        d = pen.getCommands()
+        d = outline(info.codepoint, hbfont)
         if d:
             gx = x + (pen_x + pos.x_offset) * s
             gy = y - pos.y_offset * s
@@ -192,7 +230,7 @@ W, H = 1200, 560
 
 def hero(p):
     ink, soft, sig = p["ink"], p["soft"], p["signal"]
-    didone = face("BodoniModa.ttf", wght=900, opsz=64)
+    didone = face("BodoniModa.ttf", wght=800, opsz=24)
     didone_t = face("BodoniModa.ttf", wght=700, opsz=48)
     mono = face("JetBrainsMono.ttf", wght=400)
     mono_m = face("JetBrainsMono.ttf", wght=500)
@@ -238,10 +276,10 @@ def hero(p):
     s.append(text_path("I build AI systems", didone_t, 46, L, 176, -0.015, fill=ink))
     s.append(text_path("from the model up.", didone_t, 46, L, 226, -0.015, fill=ink))
 
-    tr = -0.026
+    tr = -0.012
     w_s = measure("SAKIB", didone, 100, tr)
     w_d = measure("DALAL", didone, 100, tr)
-    size = (R - L) * 100 / (w_s + w_d + 13)
+    size = (R - L) * 100 / (w_s + w_d + 24)
     s.append(text_path("SAKIB", didone, size, L, 430, tr, fill=ink))
     s.append(text_path("DALAL", didone, size, R, 430, tr, "end", fill=ink))
 
@@ -265,7 +303,7 @@ ROW_CSS = ".d{stroke-dasharray:1200;stroke-dashoffset:0}"
 
 def row(p, num, name, desc, stack, close=False):
     ink, soft, sig = p["ink"], p["soft"], p["signal"]
-    didone = face("BodoniModa.ttf", wght=800, opsz=22)
+    didone = face("BodoniModa.ttf", wght=800, opsz=24)
     mono = face("JetBrainsMono.ttf", wght=400)
 
     L, R = 62, 1138
