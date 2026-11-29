@@ -1,8 +1,3 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
-  <img src="./assets/profile-light.svg" alt="Player 01: Sakib Dalal. B.Tech in AI & ML completed. Current quest: MSc in AI at Heriot-Watt University." width="100%">
-</picture>
 
 <h1 align="center">Hi, I'm Sakib.</h1>
 
