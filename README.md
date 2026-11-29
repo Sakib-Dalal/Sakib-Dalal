@@ -1,133 +1,44 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Sakib Dalal, AI systems engineer. A two-ink press sheet with the line: I build AI systems from the model up.">
+</picture>
 
-<h1 align="center">Hi, I'm Sakib.</h1>
+## Selected work
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1600&amp;color=BD93F9&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=50&amp;lines=AI+%26+ML+Engineer;MSc+AI+%40+Heriot-Watt+University" alt="AI & ML engineer · MSc AI at Heriot-Watt University" width="700">
-</p>
+<p><a href="https://github.com/Sakib-Dalal/Mind-Nav"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-1-dark.svg"><img src="assets/work-1-light.svg" width="100%" alt="01 Mind-Nav. Local-first brain-computer interface. Record EEG, train a model on the machine, type with it. Stack: Rust, Tauri, Svelte."></picture></a></p>
 
-<p align="center">
-  <a href="#quest-log"><kbd>Explore projects</kbd></a>
-</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-2-dark.svg"><img src="assets/work-2-light.svg" width="100%" alt="02 RIHNO. Intrusion detection for small mixed infrastructure. Agents, flow features, anomaly scoring. Stack: Python, Postgres, ML."></picture></p>
 
-<p align="center">
-  <a href="#player-profile">About me</a> ·
-  <a href="#quest-log">Quest log</a> ·
-  <a href="#skill-inventory">Tools</a> ·
-  <a href="#stats-screen">GitHub stats</a> ·
-  <a href="#co-op">Contact</a>
-</p>
+<p><a href="https://github.com/Sakib-Dalal/CloudLab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-3-dark.svg"><img src="assets/work-3-light.svg" width="100%" alt="03 CloudLab. Self-hosted compute lab. Isolated Jupyter and code-server workspaces on machines you own. Stack: Rust, Tauri, Docker."></picture></a></p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Sakib-Dalal&amp;style=for-the-badge&amp;color=bd93f9" alt="Profile views">
-  <a href="https://github.com/Sakib-Dalal?tab=followers"><img src="https://img.shields.io/github/followers/Sakib-Dalal?style=for-the-badge&amp;color=50fa7b&amp;labelColor=282a36" alt="GitHub followers"></a>
-  <a href="https://github.com/Sakib-Dalal?tab=repositories"><img src="https://img.shields.io/github/stars/Sakib-Dalal?style=for-the-badge&amp;color=ff79c6&amp;labelColor=282a36" alt="Stars across my GitHub repositories"></a>
-</p>
+<p><a href="https://github.com/Sakib-Dalal/HalfToneStudio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-4-dark.svg"><img src="assets/work-4-light.svg" width="100%" alt="04 HalfTone Studio. Halftone art engine for coding agents: CSS, canvas, SVG, die-cut stickers. Stack: SVG, canvas, agent skill."></picture></a></p>
 
-<a id="player-profile"></a>
+<p><a href="https://github.com/Sakib-Dalal/HealthBox"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-5-dark.svg"><img src="assets/work-5-light.svg" width="100%" alt="05 HealthBox. Vitals box for blood pressure, ECG and temperature, streamed to a dashboard that reads it. Stack: ESP32, Flask, LLM."></picture></a></p>
 
-## About me
+<p><a href="https://github.com/Sakib-Dalal/Pixie_Developer_Board"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-6-dark.svg"><img src="assets/work-6-light.svg" width="100%" alt="06 Pixie. Raspberry Pi Pico W developer board. Wi-Fi, GPS, sensors, open schematics and Gerbers. Stack: KiCad, MicroPython."></picture></a></p>
 
-I'm an **AI & ML engineer and software developer**. My projects include document translation, private AI workspaces, developer tools, and brain–computer interfaces. I work on the models, backend services, and interfaces that bring them together.
+## On the bench
 
-| Background | Details |
-| :--- | :--- |
-| **Studying** | Pursuing an **MSc in Artificial Intelligence at Heriot-Watt University** |
-| **Completed** | **B.Tech in Artificial Intelligence & Machine Learning** |
-| **Latest internship** | Completed a Software Developer internship at **Infeon IT** |
-| **Previously** | Enterprise Software Analyst (AI/ML) Intern at **IntiGrow** |
-| **Products** | **2 SaaS products · 100+ daily users**, serving people across continents |
+- **[KROKO](https://github.com/Sakib-Dalal/KROKO)** — a coding doctrine with a Rust gate that proves the code is small, leak-free, recursion-free.
+- **[BCI-EEG Lab](https://github.com/Sakib-Dalal/BCI_EEG_LAB)** — motor-imagery EEG classified three ways: a plain network, a CNN, an LSTM.
+- **[IndianLegal-QA](https://github.com/Sakib-Dalal/IndianLegal-QA)** — an open Q&A corpus on Indian law, written for training and evaluation.
+- **[VL-JEPA](https://github.com/Sakib-Dalal/VL-JEPA_PyTorch)** — one notebook, rebuilding the joint-embedding model to understand what it predicts.
 
-[Browse all repositories →](https://github.com/Sakib-Dalal?tab=repositories)
+## How I work
 
-<a id="skill-inventory"></a>
+I stay in Python while an idea is still an idea. Once it holds up, the parts that have to stay up get moved to Rust or Go, and the interface gets built properly, because that is where most systems are actually judged.
 
-## Tools I use
+A lot of my work ends up running on someone's own machine, in a lab, a clinic or an office with a bad network. That shapes it: local first, no hidden service, no dependency on a good day.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-282A36?style=for-the-badge&amp;logo=python&amp;logoColor=FFDF76" alt="Python">
-  <img src="https://img.shields.io/badge/Rust-282A36?style=for-the-badge&amp;logo=rust&amp;logoColor=FFB86C" alt="Rust">
-  <img src="https://img.shields.io/badge/Go-282A36?style=for-the-badge&amp;logo=go&amp;logoColor=8BE9FD" alt="Go">
-  <img src="https://img.shields.io/badge/C%2B%2B-282A36?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=BD93F9" alt="C++">
-</p>
+## Contact
 
-| Area | Tools |
-| :--- | :--- |
-| **AI & data** | PyTorch · scikit-learn · Pandas · NumPy · Matplotlib |
-| **AI applications** | LangChain · Retrieval-augmented generation (RAG) · AI agents |
-| **Web & databases** | JavaScript · Node.js · Express · Flask · SQL · PostgreSQL · MongoDB · MySQL |
-| **Cloud & systems** | AWS · Docker · Linux · Git · Serverless architecture |
-| **Hardware** | Arduino · Raspberry Pi Pico W · MicroPython · EEG acquisition |
+[Email](mailto:sakibdalal73@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sakib-dalal-7a8636254/) · [Medium](https://medium.com/@sakibdalal73)
 
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" width="40" height="40" alt="pytorch logo" title="pytorch">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="40" height="40" alt="numpy logo" title="numpy">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40" height="40" alt="postgresql logo" title="postgresql">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-line-wordmark.svg" width="40" height="40" alt="amazonwebservices logo" title="amazonwebservices">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain-wordmark.svg" width="40" height="40" alt="docker logo" title="docker">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" width="40" height="40" alt="arduino logo" title="arduino">
-</p>
+<p><sub>Set in Bodoni Moda and JetBrains Mono, outlined to paths. Two inks on board. No badges, no counters, no scripts.</sub></p>
 
-<details>
-<summary><strong>Other tools I've explored</strong></summary>
-
-TensorFlow, OpenCV, Burn for deep learning in Rust, Flutter, GraphQL, and decentralised applications with the Internet Computer Protocol (ICP).
-
-</details>
-
-### How I work
-
-I usually start in Python when testing an idea. For backend services and data pipelines, I often use Rust or Go. I use serverless services and containers where they make deployment simpler and keep costs manageable.
-
-<a id="stats-screen"></a>
-
-## GitHub stats
-
-A view of my public GitHub activity.
-
-### Contribution map
-
-<p align="center">
-  <a href="https://github.com/Sakib-Dalal"><img src="https://ghchart.rshah.org/BD93F9/Sakib-Dalal" alt="GitHub contribution calendar for Sakib Dalal" width="100%"></a>
-</p>
-
-### Contribution history
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Sakib-Dalal&amp;theme=dracula" alt="GitHub profile details and contribution history" width="100%">
-</p>
-
-### Language mix
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Sakib-Dalal&amp;theme=dracula" alt="Top languages by repository" width="350">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Sakib-Dalal&amp;theme=dracula" alt="Top languages by commit" width="350">
-</p>
-
-### Activity & commit rhythm
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Sakib-Dalal&amp;theme=dracula" alt="GitHub stars, commits, pull requests, issues, and contributions" width="350">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Sakib-Dalal&amp;theme=dracula&amp;utcOffset=5.5" alt="Commit distribution by hour, UTC plus 5 hours 30 minutes" width="350">
-</p>
-
-[Open my GitHub activity →](https://github.com/Sakib-Dalal?tab=overview)
-
-<a id="co-op"></a>
-
-## Get in touch
-
-Feel free to reach out about a project, ask a question, or share something you're building.
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/sakib-dalal-7a8636254/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge" alt="Connect on LinkedIn"></a>
-  <a href="https://medium.com/@sakibdalal73"><img src="https://img.shields.io/badge/Medium-282A36?style=for-the-badge&amp;logo=medium&amp;logoColor=white" alt="Read my writing on Medium"></a>
-  <a href="mailto:sakibdalal73@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email Sakib Dalal"></a>
-</p>
-
-<p align="center">
-  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/491e3e44-11a0-487a-b07b-717f677bbe4a" height="150" alt="An animated character working at a computer, from my original profile">
-</p>
-
-<p align="center"><a href="#quest-log">Back to projects</a></p>
-
-<!-- Maintenance: keep education, experience, product usage, and project descriptions up to date. Local SVG banners include reduced-motion support. The former github-readme-activity-graph.vercel.app endpoint returned HTTP 402, so the contribution map uses ghchart while the original five summary cards are preserved. -->
+<!--
+  Artwork is generated, not hand-drawn. Rebuild the plates with:
+    cd build && python3 plate.py
+  Type is shaped with HarfBuzz and stored as outlines, so nothing depends on a webfont.
+  Motion is SMIL on purpose: Chromium runs SMIL inside an img tag and ignores CSS animations there.
+-->
