@@ -110,7 +110,7 @@ def aperture(cx, cy, r, cell=13, angle=15, ink="#FF5F00", gamma=2.6,
             if d > r + cell:
                 continue
             u = min(1.0, d / r)
-            t = 0.92 - (u ** gamma) * 0.92
+            t = 0.68 - (u ** gamma) * 0.68
             t = max(0.0, min(1.0, t + rnd.uniform(-1, 1) * jitter * 0.06))
             if t <= 0.03:
                 continue
@@ -128,24 +128,29 @@ def aperture(cx, cy, r, cell=13, angle=15, ink="#FF5F00", gamma=2.6,
             '</g></g>')
 
 
-def dust(x0, y0, x1, y1, ink, count=16, seed=3):
-    """Ink specks drifting in the open field. Decorative, no meaning."""
+def particles(x0, y0, x1, y1, ink, count=40, seed=3, rise=(70, 150), size=(0.9, 2.2),
+              peak=(0.3, 0.62), fast=False):
+    """A continuous field of ink specks: each one rises, fades in and out, and repeats
+    on its own clock, staggered so the field never empties and never pulses together."""
     rnd = random.Random(seed)
     parts = [f'<g fill="{ink}">']
     for _ in range(count):
         x = rnd.uniform(x0, x1)
         y = rnd.uniform(y0, y1)
-        r = rnd.uniform(1.0, 1.9)
-        dur = rnd.uniform(30, 52)
-        begin = -rnd.uniform(0, 50)
-        drift = rnd.uniform(-26, -10)
+        r = rnd.uniform(*size)
+        dur = rnd.uniform(6.5, 13.0) if fast else rnd.uniform(9.0, 18.0)
+        begin = -rnd.uniform(0, dur * 2)
+        dy = -rnd.uniform(*rise)
+        dx = rnd.uniform(-26, 26)
+        op = rnd.uniform(*peak)
         parts.append(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" opacity="0.18">'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" opacity="0">'
             f'<animateTransform attributeName="transform" type="translate" '
-            f'values="0 0;0 {drift:.1f}" dur="{dur:.1f}s" begin="{begin:.1f}s" '
+            f'values="0 0;{dx / 2:.1f} {dy / 2:.1f};{dx:.1f} {dy:.1f}" keyTimes="0;0.55;1" '
+            f'dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;{op:.2f};{op * 0.55:.2f};0" '
+            f'keyTimes="0;0.18;0.72;1" dur="{dur:.2f}s" begin="{begin:.2f}s" '
             f'repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0.34;0.24;0" keyTimes="0;0.14;0.78;1" '
-            f'dur="{dur:.1f}s" begin="{begin:.1f}s" repeatCount="indefinite"/>'
             '</circle>'
         )
     parts.append("</g>")
@@ -187,7 +192,8 @@ W, H = 1200, 560
 
 def hero(p):
     ink, soft, sig = p["ink"], p["soft"], p["signal"]
-    didone = face("BodoniModa.ttf", wght=800, opsz=96)
+    didone = face("BodoniModa.ttf", wght=900, opsz=64)
+    didone_t = face("BodoniModa.ttf", wght=700, opsz=48)
     mono = face("JetBrainsMono.ttf", wght=400)
     mono_m = face("JetBrainsMono.ttf", wght=500)
 
@@ -212,47 +218,54 @@ def hero(p):
              'values="0 0;-2.4 1.5;0 0" dur="17s" repeatCount="indefinite"/></circle>')
     s.append('</g>')
 
-    s.append(dust(380, 96, 900, 296, ink, count=16))
+    s.append(particles(462, 104, 962, 318, ink, count=38, seed=5, rise=(90, 190),
+                       size=(1.2, 2.7), peak=(0.34, 0.62)))
+    s.append(particles(905, 20, 1190, 336, sig, count=20, seed=9, rise=(70, 150),
+                       size=(1.0, 2.3), peak=(0.4, 0.75), fast=True))
 
     s.append(f'<path d="M{cx - r - 12} {cy}H{cx - r - 56}" stroke="{soft}" stroke-width="0.8"/>')
-    s.append(text_path("SCREEN 15° / 13 PX", mono, 9, cx - r - 62, cy + 3, 0.14, "end", fill=soft))
+    s.append(text_path("SCREEN 15° / 13 PX", mono, 10.5, cx - r - 62, cy + 4, 0.14, "end", fill=soft))
 
     s.append(f'<rect x="24" y="24" width="{W - 48}" height="{H - 48}" fill="none" stroke="{p["rule"]}"/>')
     s.append(marks(p, W, H))
 
-    s.append(text_path("AI SYSTEMS ENGINEER", mono, 12, L, 68, 0.18, fill=ink))
-    s.append(text_path("PORTFOLIO / 2026", mono, 12, 880, 68, 0.18, "end", fill=soft))
+    s.append(text_path("AI SYSTEMS ENGINEER", mono, 13.5, L, 68, 0.16, fill=ink))
+    s.append(text_path("PORTFOLIO / 2026", mono, 13.5, 880, 68, 0.16, "end", fill=soft))
     s.append(f'<path class="d" d="M{L} 88H{R}" stroke="{p["rule"]}">'
              '<animate attributeName="stroke-dashoffset" values="1076;1076;0" '
              'keyTimes="0;0.08;1" dur="1.5s" fill="freeze"/></path>')
 
-    s.append(text_path("I build AI systems", didone, 42, L, 174, -0.015, fill=ink))
-    s.append(text_path("from the model up.", didone, 42, L, 222, -0.015, fill=ink))
+    s.append(text_path("I build AI systems", didone_t, 46, L, 176, -0.015, fill=ink))
+    s.append(text_path("from the model up.", didone_t, 46, L, 226, -0.015, fill=ink))
 
-    size = fit("SAKIB DALAL", didone, 1040, tracking=-0.022)
-    s.append(text_path("SAKIB DALAL", didone, size, L, 430, -0.022, fill=ink))
+    tr = -0.026
+    w_s = measure("SAKIB", didone, 100, tr)
+    w_d = measure("DALAL", didone, 100, tr)
+    size = (R - L) * 100 / (w_s + w_d + 13)
+    s.append(text_path("SAKIB", didone, size, L, 430, tr, fill=ink))
+    s.append(text_path("DALAL", didone, size, R, 430, tr, "end", fill=ink))
 
     s.append(f'<path class="d" d="M{L} 458H{R}" stroke="{ink}" stroke-width="2.4">'
              '<animate attributeName="stroke-dashoffset" values="1076;1076;0" '
              'keyTimes="0;0.2;1" dur="1.7s" fill="freeze"/></path>')
-    s.append(text_path("FOCUS / MODELS, SYSTEMS, INTERFACES", mono, 11, L, 491, 0.14, fill=soft))
-    s.append(text_path("STACK / PYTHON · RUST · GO · TYPESCRIPT", mono, 11, L + 372, 491, 0.14, fill=soft))
-    s.append(text_path("PLATE 001", mono_m, 11, R, 491, 0.18, "end", fill=ink))
-    s.append(wedge(R - 118, 506, 118, 8, sig))
+    s.append(text_path("FOCUS / MODELS, SYSTEMS, INTERFACES", mono, 12.5, L, 492, 0.13, fill=soft))
+    s.append(text_path("STACK / PYTHON · RUST · GO · TYPESCRIPT", mono, 12.5, L + 380, 492, 0.13, fill=soft))
+    s.append(text_path("PLATE 001", mono_m, 12.5, R, 492, 0.16, "end", fill=ink))
+    s.append(wedge(R - 128, 506, 128, 8, sig))
     s.append("</svg>")
     return "\n".join(s)
 
 
 # ---------------------------------------------------------------- work rows
 
-RW, RH = 1200, 124
+RW, RH = 1200, 132
 
 ROW_CSS = ".d{stroke-dasharray:1200;stroke-dashoffset:0}"
 
 
 def row(p, num, name, desc, stack, close=False):
     ink, soft, sig = p["ink"], p["soft"], p["signal"]
-    didone = face("BodoniModa.ttf", wght=600, opsz=48)
+    didone = face("BodoniModa.ttf", wght=800, opsz=22)
     mono = face("JetBrainsMono.ttf", wght=400)
 
     L, R = 62, 1138
@@ -267,16 +280,16 @@ def row(p, num, name, desc, stack, close=False):
         s.append(f'<path class="d" d="M0 {RH - 1}H{RW}" stroke="{ink}" stroke-width="1" opacity="0.3">'
                  '<animate attributeName="stroke-dashoffset" values="1200;1200;0" '
                  'keyTimes="0;0.1;1" dur="1.2s" fill="freeze"/></path>')
-    s.append(f'<path d="M1012 22V102" stroke="{ink}" stroke-width="1" opacity="0.16"/>')
-    s.append(f'<rect x="{L}" y="33" width="7" height="7" fill="{sig}"/>')
-    s.append(text_path(num, mono, 11, L + 17, 41, 0.12, fill=soft))
-    s.append(text_path(name, didone, 46, 132, 56, -0.012, fill=ink))
-    s.append(text_path(desc, mono, 13.5, 132, 93, 0.005, fill=ink))
-    s.append(text_path(stack, mono, 10.5, R, 50, 0.14, "end", fill=soft))
+    s.append(f'<path d="M1012 20V110" stroke="{ink}" stroke-width="1" opacity="0.16"/>')
+    s.append(f'<rect x="{L}" y="35" width="7" height="7" fill="{sig}"/>')
+    s.append(text_path(num, mono, 12.5, L + 17, 44, 0.12, fill=soft))
+    s.append(text_path(name, didone, 52, 132, 59, -0.012, fill=ink))
+    s.append(text_path(desc, mono, 15, 132, 101, 0.002, fill=ink))
+    s.append(text_path(stack, mono, 12, R, 53, 0.12, "end", fill=soft))
     s.append('<g>'
              '<animateTransform attributeName="transform" type="translate" '
              'values="0 0;0 0;4 0;4 0;0 0" keyTimes="0;0.84;0.9;0.94;1" dur="6s" repeatCount="indefinite"/>'
-             + text_path("→", mono, 20, R, 92, 0, "end", fill=sig) + '</g>')
+             + text_path("→", mono, 22, R, 101, 0, "end", fill=sig) + '</g>')
     s.append("</svg>")
     return "\n".join(s)
 

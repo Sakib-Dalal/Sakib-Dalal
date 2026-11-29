@@ -3,9 +3,13 @@
 The plates are generated, not drawn by hand. Two scripts:
 
 ```
-python3 plate.py     # writes ../assets/*.svg  (hero + six work rows, light and dark)
-python3 preview.py   # renders ../README.md to preview-light.html / preview-dark.html
+python3 plate.py      # hero + six work rows, light and dark -> ../assets/*.svg
+python3 analytics.py  # contribution heatmap + monthly rhythm -> ../assets/record-*, rhythm-*
+python3 preview.py    # renders ../README.md to preview-light.html / preview-dark.html
 ```
+
+`analytics.py` needs `gh` signed in (it queries `contributionsCollection` and caches the response
+in `analytics.cache.json`; pass `--cached` to redraw without the API).
 
 `plate.py` needs `fonttools`, `uharfbuzz` and the two fonts in `fonts/` (Bodoni Moda
 and JetBrains Mono, both SIL Open Font License, licences included). Type is shaped
@@ -20,9 +24,11 @@ finished state, so a client that drops the animation still gets the full plate.
 Measurements worth keeping if you change the layout:
 
 - sheet is 1200 x 560, trim inset 24, text measure 62 to 1138
-- name is fitted to 1040 px wide at tracking -0.022 em
+- name: two words pinned to the measure at wght 900 / opsz 64, baseline 430
 - aperture is r 160 at (1150, 142), cell 13 px, screen angle 15 degrees
-- work rows are 1200 x 124, name baseline 56, description baseline 93
+- work rows are 1200 x 132, name 52 px at opsz 22, description baseline 101
+- record plate is 1200 x 292, rhythm plate 1200 x 270
+- nothing is authored below 12.5 px mono or 52 px Didone: the page is read at 84 %
 
 Screenshots in `preview/` come from Chrome at `--window-size=1076` (the width a
 GitHub README actually renders at) with light and dark emulation.

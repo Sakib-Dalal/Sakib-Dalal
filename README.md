@@ -17,6 +17,12 @@
 
 <p><a href="https://github.com/Sakib-Dalal/Pixie_Developer_Board"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-6-dark.svg"><img src="assets/work-6-light.svg" width="100%" alt="06 Pixie. Raspberry Pi Pico W developer board. Wi-Fi, GPS, sensors, open schematics and Gerbers. Stack: KiCad, MicroPython."></picture></a></p>
 
+## Record
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/record-dark.svg"><img src="assets/record-light.svg" width="100%" alt="Contribution record for the last twelve months: 921 contributions, 342 commits, 10 pull requests, 11 repositories started. One dot per day, dot size set by that day's contributions."></picture></p>
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.svg"><img src="assets/rhythm-light.svg" width="100%" alt="Contributions by month over the last twelve months, drawn as dotted columns. Busiest month November with 128; quietest October with 5."></picture></p>
+
 ## On the bench
 
 - **[KROKO](https://github.com/Sakib-Dalal/KROKO)** — a coding doctrine with a Rust gate that proves the code is small, leak-free, recursion-free.
