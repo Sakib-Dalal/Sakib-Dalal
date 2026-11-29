@@ -295,34 +295,50 @@ def row(p, num, name, desc, stack, close=False):
 
 
 WORK = [
-    ("01", "Mind-Nav",
+    ("01", "Mammoth",
+     "Durable memory for coding agents. Revisions, project isolation, bounded recall, over MCP.",
+     "RUST · SQLITE · MCP", "https://github.com/ProjectOrcha/Mammoth"),
+    ("02", "Mind-Nav",
      "Local-first brain-computer interface. Record EEG, train a model on the machine, type with it.",
-     "RUST · TAURI · SVELTE"),
-    ("02", "RIHNO",
+     "RUST · TAURI · SVELTE", "https://github.com/Sakib-Dalal/Mind-Nav"),
+    ("03", "RIHNO",
      "Intrusion detection for small mixed infrastructure. Agents, flow features, anomaly scoring.",
-     "PYTHON · POSTGRES · ML"),
-    ("03", "CloudLab",
+     "PYTHON · POSTGRES · ML", None),
+    ("04", "CloudLab",
      "Self-hosted compute lab. Isolated Jupyter and code-server workspaces on machines you own.",
-     "RUST · TAURI · DOCKER"),
-    ("04", "HalfTone Studio",
+     "RUST · TAURI · DOCKER", "https://github.com/Sakib-Dalal/CloudLab"),
+    ("05", "HalfTone Studio",
      "Halftone art engine for coding agents: CSS, canvas, SVG, die-cut stickers.",
-     "SVG · CANVAS · SKILL"),
-    ("05", "HealthBox",
+     "SVG · CANVAS · SKILL", "https://github.com/Sakib-Dalal/HalfToneStudio"),
+    ("06", "HealthBox",
      "Vitals box for blood pressure, ECG and temperature, streamed to a dashboard that reads it.",
-     "ESP32 · FLASK · LLM"),
-    ("06", "Pixie",
+     "ESP32 · FLASK · LLM", "https://github.com/Sakib-Dalal/HealthBox"),
+    ("07", "Pixie",
      "Raspberry Pi Pico W developer board. Wi-Fi, GPS, sensors, open schematics and Gerbers.",
-     "KICAD · MICROPYTHON"),
+     "KICAD · MICROPYTHON", "https://github.com/Sakib-Dalal/Pixie_Developer_Board"),
 ]
+
+
+def work_block():
+    """The Selected work section as markdown, generated from WORK so the two never drift."""
+    out = []
+    for i, (num, name, desc, stack, url) in enumerate(WORK, start=1):
+        alt = f"{num} {name}. {desc} Stack: {stack}."
+        img = (f'<picture><source media="(prefers-color-scheme: dark)" '
+               f'srcset="assets/work-{i}-dark.svg">'
+               f'<img src="assets/work-{i}-light.svg" width="100%" alt="{alt}"></picture>')
+        out.append(f'<p><a href="{url}">{img}</a></p>' if url else f'<p>{img}</p>')
+        out.append("")
+    return "\n".join(out).rstrip()
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for slug, p in (("light", LIGHT), ("dark", DARK)):
         open(os.path.join(OUT, f"hero-{slug}.svg"), "w").write(hero(p))
-        for i, (num, name, desc, stack) in enumerate(WORK):
-            open(os.path.join(OUT, f"work-{i + 1}-{slug}.svg"), "w").write(
-                row(p, num, name, desc, stack, close=(i == len(WORK) - 1)))
+        for i, (num, name, desc, stack, _url) in enumerate(WORK, start=1):
+            open(os.path.join(OUT, f"work-{i}-{slug}.svg"), "w").write(
+                row(p, num, name, desc, stack, close=(i == len(WORK))))
     print("wrote plates")
 
 

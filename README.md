@@ -5,17 +5,19 @@
 
 ## Selected work
 
-<p><a href="https://github.com/Sakib-Dalal/Mind-Nav"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-1-dark.svg"><img src="assets/work-1-light.svg" width="100%" alt="01 Mind-Nav. Local-first brain-computer interface. Record EEG, train a model on the machine, type with it. Stack: Rust, Tauri, Svelte."></picture></a></p>
+<p><a href="https://github.com/ProjectOrcha/Mammoth"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-1-dark.svg"><img src="assets/work-1-light.svg" width="100%" alt="01 Mammoth. Durable memory for coding agents. Revisions, project isolation, bounded recall, over MCP. Stack: RUST · SQLITE · MCP."></picture></a></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-2-dark.svg"><img src="assets/work-2-light.svg" width="100%" alt="02 RIHNO. Intrusion detection for small mixed infrastructure. Agents, flow features, anomaly scoring. Stack: Python, Postgres, ML."></picture></p>
+<p><a href="https://github.com/Sakib-Dalal/Mind-Nav"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-2-dark.svg"><img src="assets/work-2-light.svg" width="100%" alt="02 Mind-Nav. Local-first brain-computer interface. Record EEG, train a model on the machine, type with it. Stack: RUST · TAURI · SVELTE."></picture></a></p>
 
-<p><a href="https://github.com/Sakib-Dalal/CloudLab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-3-dark.svg"><img src="assets/work-3-light.svg" width="100%" alt="03 CloudLab. Self-hosted compute lab. Isolated Jupyter and code-server workspaces on machines you own. Stack: Rust, Tauri, Docker."></picture></a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-3-dark.svg"><img src="assets/work-3-light.svg" width="100%" alt="03 RIHNO. Intrusion detection for small mixed infrastructure. Agents, flow features, anomaly scoring. Stack: PYTHON · POSTGRES · ML."></picture></p>
 
-<p><a href="https://github.com/Sakib-Dalal/HalfToneStudio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-4-dark.svg"><img src="assets/work-4-light.svg" width="100%" alt="04 HalfTone Studio. Halftone art engine for coding agents: CSS, canvas, SVG, die-cut stickers. Stack: SVG, canvas, agent skill."></picture></a></p>
+<p><a href="https://github.com/Sakib-Dalal/CloudLab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-4-dark.svg"><img src="assets/work-4-light.svg" width="100%" alt="04 CloudLab. Self-hosted compute lab. Isolated Jupyter and code-server workspaces on machines you own. Stack: RUST · TAURI · DOCKER."></picture></a></p>
 
-<p><a href="https://github.com/Sakib-Dalal/HealthBox"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-5-dark.svg"><img src="assets/work-5-light.svg" width="100%" alt="05 HealthBox. Vitals box for blood pressure, ECG and temperature, streamed to a dashboard that reads it. Stack: ESP32, Flask, LLM."></picture></a></p>
+<p><a href="https://github.com/Sakib-Dalal/HalfToneStudio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-5-dark.svg"><img src="assets/work-5-light.svg" width="100%" alt="05 HalfTone Studio. Halftone art engine for coding agents: CSS, canvas, SVG, die-cut stickers. Stack: SVG · CANVAS · SKILL."></picture></a></p>
 
-<p><a href="https://github.com/Sakib-Dalal/Pixie_Developer_Board"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-6-dark.svg"><img src="assets/work-6-light.svg" width="100%" alt="06 Pixie. Raspberry Pi Pico W developer board. Wi-Fi, GPS, sensors, open schematics and Gerbers. Stack: KiCad, MicroPython."></picture></a></p>
+<p><a href="https://github.com/Sakib-Dalal/HealthBox"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-6-dark.svg"><img src="assets/work-6-light.svg" width="100%" alt="06 HealthBox. Vitals box for blood pressure, ECG and temperature, streamed to a dashboard that reads it. Stack: ESP32 · FLASK · LLM."></picture></a></p>
+
+<p><a href="https://github.com/Sakib-Dalal/Pixie_Developer_Board"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-7-dark.svg"><img src="assets/work-7-light.svg" width="100%" alt="07 Pixie. Raspberry Pi Pico W developer board. Wi-Fi, GPS, sensors, open schematics and Gerbers. Stack: KICAD · MICROPYTHON."></picture></a></p>
 
 ## Record
 
